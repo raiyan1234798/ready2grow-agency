@@ -195,3 +195,9 @@ input[type=range]{accent-color:var(--accent);padding:0;border:0;height:28px;curs
 .flash{animation:flash 1s ease}@keyframes flash{0%{background:#e0eee4}100%{background:transparent}}
 @media(max-width:860px){.top{top:0}.gsearch{order:3;flex-basis:100%;max-width:none}.livePill{display:none}}
 @media(horizontal-viewport-segments:2){.drawer{right:auto;left:0;width:calc(env(viewport-segment-width 0 0,50vw) - 16px)}}
+
+/* Muted premium icons — not colourful (2026-12-27) */
+.ic,.ric,.tile .ic,.nav .ic,.act i{background:#f2efe9!important;color:#3a3f3b!important;border:1px solid #e2ddd2;box-shadow:none!important;filter:saturate(.18) contrast(.96)}
+.ic svg,.ric svg,.tile .ic svg{stroke:currentColor!important;fill:none}
+.nav.on .ic,.bnav button.on i{background:#e9e4d8!important;color:#2c2f2d!important}
+.bnav i,.bell{filter:saturate(.18) contrast(.96);color:#3a3f3b}
