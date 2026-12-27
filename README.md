@@ -34,3 +34,5 @@ New modules: Revenue & Profit (collected/pending/expenses/profit+margin, monthly
 
 ## Ready2Grow rename (27 Dec 2026)
 Company renamed to **Ready2Grow** everywhere: minimal R logo/wordmark, title, invoices (R2G- prefix), WhatsApp reminder template, portal/report filenames. Premium mature ivory/charcoal/bronze theme kept. Sample client names are generic fictional. New link: https://ready2grow-agency.vercel.app (old agency link left untouched). Front-end demo, sample data labelled; WhatsApp reminders simulated only.
+
+- 2026-12-27 futuristic professional redesign: charcoal/ivory/bronze only, line SVG icons (no emoji), dark glass sidebar/login, modern cards/charts.

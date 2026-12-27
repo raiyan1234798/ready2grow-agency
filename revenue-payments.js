@@ -15,7 +15,7 @@ function migrateV8(){
  if(!DB.paySettings)DB.paySettings={enabled:true,time:'10:00 AM',schedule:'3 days before · on due date · 3 days after',
   template:'Hello {client}, gentle reminder from Ready2Grow. Invoice {invoice} for {package} package ({amount}) is due on {due}. Please complete the payment at your convenience. Reply here if you need the invoice again. Thank you!'};
  if(!DB.payLog)DB.payLog=[
-  {id:1,icon:'💬',client:'Spice Route Kitchen',text:'WhatsApp reminder sent (demo) · Invoice R2G-2026-104 · ₹35,000',when:'26 Dec, 10:00 AM',status:'Sent (demo)'},
+  {id:1,icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.5-4.4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>',client:'Spice Route Kitchen',text:'WhatsApp reminder sent (demo) · Invoice R2G-2026-104 · ₹35,000',when:'26 Dec, 10:00 AM',status:'Sent (demo)'},
   {id:2,icon:'⏰',client:'Harbor Stay Hotel',text:'Reminder scheduled · Invoice R2G-2026-106 · ₹40,000',when:'29 Dec, 10:00 AM',status:'Scheduled'}];
  DB.users.forEach(u=>{if(u.role=='Manager')u.perms=[...new Set([...u.perms,'revenue','payments'])]});
 }
@@ -23,7 +23,7 @@ if(!DB.v8){migrateV8();DB.v8=1;save()}else migrateV8();
 if(!MODS.some(m=>m[0]=='revenue')){
  const at=MODS.findIndex(m=>m[0]=='finance')+1;
  MODS.splice(at,0,
-  ['revenue','Revenue & Profit','Business','💰','#8a6d3f','Revenue, profit, margin and client-wise earnings'],
+  ['revenue','Revenue & Profit','Business','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.7-1-4.6-1.2-4.6.9 0 2.6 5.2 1.4 5.2 3.9 0 2.1-3.9 1.9-4.6.8"/></svg>','#8a6d3f','Revenue, profit, margin and client-wise earnings'],
   ['payments','Pending Payments','Business','⏳','#8a6d3f','Pending dues + WhatsApp payment reminders (demo)']);
 }
 MC.revenue=['#8a6d3f','#f5f0e6','#6e5630'];MC.payments=['#8a6d3f','#f5f0e6','#6e5630'];
@@ -67,15 +67,15 @@ function payMessage(i){return DB.paySettings.template.replaceAll('{client}',i.cl
 function logPay(icon,client,text,status,when){DB.payLog.unshift({id:nid(DB.payLog),icon,client,text,status,when:when||'Just now'});DB.payLog=DB.payLog.slice(0,40)}
 function sendReminder(id){const i=DB.invoices.find(x=>x.id==id);if(!i||i.status=='Paid')return;
  i.reminders=(i.reminders||0)+1;i.lastReminder='Today, '+DB.paySettings.time;i.nextReminder='';
- logPay('💬',i.client,'WhatsApp reminder sent (demo) · Invoice '+i.no+' · '+fmt(i.amount),'Sent (demo)');
- act('💬','Payment reminder sent to '+i.client+' (demo) · '+fmt(i.amount),'payments');save();renderKeep();
+ logPay('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.5-4.4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>',i.client,'WhatsApp reminder sent (demo) · Invoice '+i.no+' · '+fmt(i.amount),'Sent (demo)');
+ act('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.5-4.4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>','Payment reminder sent to '+i.client+' (demo) · '+fmt(i.amount),'payments');save();renderKeep();
  toast('WhatsApp reminder sent to '+i.client+' (demo — no real message)')}
 function runPayAutomation(){if(!DB.paySettings.enabled){toast('Automation is OFF — turn it on first');return}
  const due=pendingInv().filter(i=>daysTo(i.due)<=3);
  if(!due.length){toast('No payments due within 3 days');return}
  due.forEach(i=>{i.reminders=(i.reminders||0)+1;i.lastReminder='Today, '+DB.paySettings.time;
-  logPay('🤖',i.client,'Auto WhatsApp reminder (demo) · Invoice '+i.no+' · '+fmt(i.amount),'Sent (demo)')});
- act('🤖','Payment automation sent '+due.length+' reminder(s) (demo)','payments');save();renderKeep();
+  logPay('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg>',i.client,'Auto WhatsApp reminder (demo) · Invoice '+i.no+' · '+fmt(i.amount),'Sent (demo)')});
+ act('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg>','Payment automation sent '+due.length+' reminder(s) (demo)','payments');save();renderKeep();
  toast('Automation sent '+due.length+' WhatsApp reminder(s) (demo)')}
 function previewReminder(id){const i=DB.invoices.find(x=>x.id==id);
  $('#ov').innerHTML=`<div class="modal" onclick="if(event.target==this)this.remove()"><div class="mbox">
@@ -111,11 +111,11 @@ function vPayments(){const list=[...pendingInv()].sort((a,b)=>a.due.localeCompar
  <td><b>${i.no}</b><div class="mut">${esc(i.service)}</div></td><td><b>${fmt(i.amount)}</b></td>
  <td>${i.due}<div style="margin-top:5px">${dueTag(i)}</div>${i.nextReminder?`<div class="mut">Next: ${esc(i.nextReminder)}</div>`:''}</td>
  <td>${i.reminders||0} sent<div class="mut">Last: ${esc(i.lastReminder||'—')}</div></td>
- <td><div class="row"><button class="btnS grn" onclick="previewReminder(${i.id})">💬 WhatsApp reminder</button>
+ <td><div class="row"><button class="btnS grn" onclick="previewReminder(${i.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.5-4.4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> WhatsApp reminder</button>
  <button class="btnS" onclick="scheduleReminder(${i.id})">Schedule</button>
  <button class="btnS grn" onclick="markPaid(${i.id})">Mark paid</button></div></td></tr>`).join(''))
- :'<p class="mut">🎉 No pending payments. All invoices are paid.</p>'}</div>
- <div class="grid2"><div class="card"><div class="sec"><h3>🤖 WhatsApp automation — pending payment</h3>
+ :'<p class="mut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21l3.5-9L17 20.5z"/><path d="M15 4h.01M19 8h.01M11 3v2M20 13h-2"/></svg> No pending payments. All invoices are paid.</p>'}</div>
+ <div class="grid2"><div class="card"><div class="sec"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg> WhatsApp automation — pending payment</h3>
  <span class="tag ${s.enabled?'g':'r'}">${s.enabled?'ON · demo':'OFF'}</span></div>
  <div class="switchRow"><div><b>Automatic reminders</b><p class="mut">Demo simulation only. Live needs WhatsApp Business API + approved template.</p></div>
  <input type="checkbox" ${s.enabled?'checked':''} onchange="togglePayAuto(this.checked)" aria-label="Toggle payment automation"></div>
@@ -134,7 +134,7 @@ VIEWS.payments=vPayments;
 /* Clients: status + package details */
 let clientFilter='All';
 function setClientStatus(id,st){const c=DB.clients.find(x=>x.id==id);c.status=st;
- act('🤝',c.name+' status → '+st,'clients');save();renderKeep();toast(c.name+' → '+st)}
+ act('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.3.2 3.9 1.6 4.4 4"/></svg>',c.name+' status → '+st,'clients');save();renderKeep();toast(c.name+' → '+st)}
 function editPackage(id){const c=DB.clients.find(x=>x.id==id);
  $('#ov').innerHTML=`<div class="modal" onclick="if(event.target==this)this.remove()"><form class="mbox" onsubmit="savePackage(event,${id})">
  <h3 style="font-size:20px">Package — ${esc(c.name)}</h3>
@@ -147,7 +147,7 @@ function editPackage(id){const c=DB.clients.find(x=>x.id==id);
  <button class="btn2" type="button" onclick="document.querySelector('.modal').remove()">Cancel</button></div></form></div>`}
 function savePackage(e,id){e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),c=DB.clients.find(x=>x.id==id);
  c.pkg.name=d.name;c.retainer=+d.retainer;c.services=d.services;c.pkg.includes=d.includes.split('\n').map(s=>s.trim()).filter(Boolean);c.pkg.renewal=d.renewal;
- act('📦',c.name+' package updated: '+d.name+' · '+fmt(c.retainer)+'/mo','clients');save();
+ act('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>',c.name+' package updated: '+d.name+' · '+fmt(c.retainer)+'/mo','clients');save();
  document.querySelector('.modal').remove();renderKeep();toast('Package saved for '+c.name)}
 function vClients2(){const sts=['All','Active','Onboarding','Paused','At risk'];
  const list=DB.clients.filter(c=>(clientFilter=='All'||c.status==clientFilter)&&match(c));
@@ -169,7 +169,7 @@ function vClients2(){const sts=['All','Active','Onboarding','Paused','At risk'];
  <div class="mut" style="margin-top:6px">Collected ${fmt(clientCollected(c.name))}</div></td>
  <td><div class="row"><button class="btnS" onclick="editPackage(${c.id})">Edit package</button>
  <button class="btnS" onclick="clientInvoice(${c.id})">Invoice</button>
- ${clientPending(c.name)?`<button class="btnS grn" onclick="go('payments')">💬 Remind</button>`:''}
+ ${clientPending(c.name)?`<button class="btnS grn" onclick="go('payments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.5-4.4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> Remind</button>`:''}
  <button class="btnS red" onclick="del('clients',${c.id})">Delete</button></div></td></tr>`).join(''))||'<p class="mut">No clients in this status.</p>'}</div>`}
 VIEWS.clients=vClients2;
 
@@ -182,7 +182,7 @@ VIEWS.dashboard=function(){const list=pendingInv();
  return strip+_dashV8()};
 const _markPaidV8=markPaid;
 markPaid=function(id){const i=DB.invoices.find(x=>x.id==id);_markPaidV8(id);
- if(i)logPay('✅',i.client,'Payment received · Invoice '+i.no+' · '+fmt(i.amount),'Paid');save();if(view=='payments'||view=='revenue')renderKeep()};
+ if(i)logPay('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>',i.client,'Payment received · Invoice '+i.no+' · '+fmt(i.amount),'Paid');save();if(view=='payments'||view=='revenue')renderKeep()};
 const _quickAddV8=quickAdd;
 quickAdd=function(){if(view=='revenue')return addForm('expense');if(view=='payments')return addForm('invoice');_quickAddV8()};
 const _submitV8=submitForm;
@@ -190,10 +190,10 @@ submitForm=function(e,kind){_submitV8(e,kind);migrateV8();save();renderKeep()};
 
 /* Guided tour: add revenue + payments steps, refresh clients step */
 const ci=TOUR7.findIndex(t=>t[0]=='clients');
-if(ci>=0)TOUR7[ci]=['clients','🤝 Clients','Client status (Active / Onboarding / Paused / At risk) and full package details — retainer, inclusions, renewal and payment state.','.card'];
+if(ci>=0)TOUR7[ci]=['clients','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.3.2 3.9 1.6 4.4 4"/></svg> Clients','Client status (Active / Onboarding / Paused / At risk) and full package details — retainer, inclusions, renewal and payment state.','.card'];
 const fi=TOUR7.findIndex(t=>t[0]=='finance');
 TOUR7.splice(fi+1,0,
- ['revenue','💰 Revenue & Profit','Revenue collected, pending, expenses and profit with margin — monthly trend and client-wise earnings.','.grid'],
+ ['revenue','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.7-1-4.6-1.2-4.6.9 0 2.6 5.2 1.4 5.2 3.9 0 2.1-3.9 1.9-4.6.8"/></svg> Revenue & Profit','Revenue collected, pending, expenses and profit with margin — monthly trend and client-wise earnings.','.grid'],
  ['payments','⏳ Pending Payments','Every pending due with due date and overdue days. WhatsApp reminder automation: template, schedule and log (demo).','.grid']);
 
 /* Minimal logo injection + render hook */
