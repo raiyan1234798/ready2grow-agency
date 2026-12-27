@@ -58,7 +58,7 @@ const inv=id=>DB.invoices.find(x=>x.id==id);
 function invText(i){const base=i.amount/1.18,g=i.amount-base;return `*READY2GROW*\nTax Invoice ${i.no} · ${i.date}\nGSTIN: 33XXXXX0000X1Z5 (demo)\n------------------------------\nClient: ${i.client}\nService: ${i.service}\nTaxable value: ${fmt(base)}\nCGST 9%: ${fmt(g/2)} · SGST 9%: ${fmt(g/2)}\n*TOTAL: ${fmt(i.amount)}*\nStatus: ${i.status}\n------------------------------\nThank you for growing with Ready2Grow!`}
 function invoiceWA(id){const t=invText(inv(id));navigator.clipboard?.writeText(t);window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');toast('WhatsApp text bill opened + copied')}
 function invoiceThermal(id){const i=inv(id),base=i.amount/1.18,g=i.amount-base,w=window.open('','_blank');
-w.document.write(`<html><head><title>${i.no}</title><style>@page{size:80mm auto;margin:4mm}body{font-family:monospace;width:72mm;margin:auto;text-align:center;font-size:13px}hr{border:0;border-top:1px dashed #000}.l{text-align:left}h2{margin:4px}</style></head><body>
+w.document.write(`<html><head><title>${i.no}</title><style>@page{size:80mm auto;margin:4mm}body{font-family:monospace;width:72mm;margin:auto;text-align:center;font-size:13px}hr{border:0;border-top:1px dashed #26231f}.l{text-align:left}h2{margin:4px}</style></head><body>
 <h2>READY2GROW</h2><div>Agency OS · Chennai (demo)<br>GSTIN 33XXXXX0000X1Z5</div><hr><div class="l">Invoice: ${i.no}<br>Date: ${i.date}<br>Client: ${esc(i.client)}<br>Service: ${esc(i.service)}</div><hr>
 <div class="l">Taxable: ${fmt(base)}<br>CGST 9%: ${fmt(g/2)}<br>SGST 9%: ${fmt(g/2)}</div><hr><h2>TOTAL ${fmt(i.amount)}</h2><div>Status: ${i.status}<br><br>[ QR placeholder ]<br>Thank you for growing with Ready2Grow!</div>
 <script>onload=()=>print()<\/script>
@@ -83,8 +83,8 @@ const TOUR=[['dashboard','🏠 Dashboard','Revenue, expenses and profit separate
 function startTour(){tourStep=0;showTour()}
 function showTour(){const steps=TOUR.filter(t=>can(t[0]));if(tourStep>=steps.length)return endTour();
 const s=steps[tourStep];view=s[0];render();
-const d=document.createElement('div');d.className='tour';d.innerHTML=`<small style="color:#a1aad7;font-weight:800">GUIDED TOUR · ${tourStep+1}/${steps.length}</small><h3 style="margin-top:6px">${s[1]}</h3><p>${s[2]}</p>
-<div class="bar" style="background:#334155;margin-bottom:14px"><i style="width:${(tourStep+1)/steps.length*100}%"></i></div>
+const d=document.createElement('div');d.className='tour';d.innerHTML=`<small style="color:#c8ad82;font-weight:800">GUIDED TOUR · ${tourStep+1}/${steps.length}</small><h3 style="margin-top:6px">${s[1]}</h3><p>${s[2]}</p>
+<div class="bar" style="background:#6e5630;margin-bottom:14px"><i style="width:${(tourStep+1)/steps.length*100}%"></i></div>
 <div class="row"><button class="btn2" onclick="endTour()">Skip</button>${tourStep?'<button class="btn2" onclick="tourStep--;showTour()">Back</button>':''}<button class="btn" onclick="tourStep++;showTour()">${tourStep==steps.length-1?'Finish':'Next →'}</button></div>`;
 document.body.append(d)}
 function endTour(){tourStep=-1;document.querySelector('.tour')?.remove()}
@@ -161,9 +161,9 @@ act('📣',c.client+' budget set to '+fmt(c.budget)+' · projected ROAS '+(c.rev
 function vCampaigns2(){const ch=['All','Meta Ads','Google Ads','WhatsApp','Instagram'];
 const list=DB.campaigns.filter(c=>(filter=='All'||c.channel==filter)&&match(c));
 return tools('Search campaign, client, channel…')+`<div class="chips" style="margin-bottom:13px">${ch.map(c=>`<button class="chip ${filter==c?'on':''}" onclick="filter='${c}';renderKeep()">${c}</button>`).join('')}<button class="btn" style="margin-left:auto" onclick="addForm('campaign')">+ Campaign</button></div>
-<div class="grid keep2">${kpi('Total ad spend',fmt(spend()),liveOn?'Live simulation updating':'Paused','#b38d4d')}${kpi('Revenue attributed',fmt(campRev()),'Sample attribution','#2e6d5a')}${kpi('Blended ROAS',(campRev()/spend()).toFixed(2)+'x','Revenue ÷ spend','#295742')}${kpi('Conversions',DB.campaigns.reduce((s,c)=>s+c.conv,0).toLocaleString('en-IN'),'Leads + orders','#8e5e43')}</div>
+<div class="grid keep2">${kpi('Total ad spend',fmt(spend()),liveOn?'Live simulation updating':'Paused','#c8ad82')}${kpi('Revenue attributed',fmt(campRev()),'Sample attribution','#6e5630')}${kpi('Blended ROAS',(campRev()/spend()).toFixed(2)+'x','Revenue ÷ spend','#6e5630')}${kpi('Conversions',DB.campaigns.reduce((s,c)=>s+c.conv,0).toLocaleString('en-IN'),'Leads + orders','#8a6d3f')}</div>
 <div class="card"><h3 style="margin-bottom:6px">🎚️ Budget simulator — drag a slider</h3><p class="mut" style="margin-bottom:10px">Projected revenue, conversions and ROAS recalculate instantly. Release to apply everywhere.</p>
-${list.map(c=>`<div style="padding:14px 0;border-bottom:1px solid #eef1ee"><div class="row" style="justify-content:space-between"><div><b>${esc(c.client)}</b> <span class="tag">${esc(c.channel)}</span><div class="mut">${esc(c.name)} · spent ${fmt(c.spend)} · ${c.conv} conv. · CTR ${(c.clicks/c.impr*100).toFixed(1)}%</div></div>
+${list.map(c=>`<div style="padding:14px 0;border-bottom:1px solid #fffdf8"><div class="row" style="justify-content:space-between"><div><b>${esc(c.client)}</b> <span class="tag">${esc(c.channel)}</span><div class="mut">${esc(c.name)} · spent ${fmt(c.spend)} · ${c.conv} conv. · CTR ${(c.clicks/c.impr*100).toFixed(1)}%</div></div>
 <span class="tag ${c.status=='Live'?'g':'a'}">${c.status}</span></div>
 <input type="range" min="5000" max="200000" step="5000" value="${c.budget}" oninput="projCamp(${c.id},this.value)" onchange="applyBudget(${c.id},this.value)" aria-label="Budget for ${esc(c.client)}">
 <div class="row" style="justify-content:space-between"><span class="mut">Budget <b id="bud${c.id}">${fmt(c.budget)}</b></span><span class="mut">Projected revenue <b id="proj${c.id}">${fmt(c.budget*c.revenue/c.spend)}</b></span>
