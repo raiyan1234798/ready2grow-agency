@@ -1,8 +1,8 @@
 /* Revenue & Profit + Pending Payments + premium theme layer */
-const _v8css=document.createElement('style');_v8css.id='premium-v8-css';_v8css.textContent="\n/* Minimal logo + premium mature theme + revenue/payments */\n:root{--ink:#26231f;--bronze:#8a6d3f;--ivory:#fffdf8;--line:#f5f0e6}\nbody{background:linear-gradient(180deg,#fffdf8,#fffdf8);color:#26231f}\n.login{background:radial-gradient(700px 420px at 18% 0%,#f5f0e6,transparent),#fffdf8}\n.lcard{background:#fffdf8;border:1px solid #f5f0e6;box-shadow:0 24px 60px #26231f1a;border-radius:22px}\n.mark{background:transparent!important;box-shadow:none!important;border:0!important;color:#26231f;padding:2px}\n.mark svg{width:100%;height:100%;display:block}\n.side{background:#26231f;color:#f5f0e6;border-right:0}\n.side h2{color:#fffdf8;letter-spacing:.01em}.side small{color:#b8b1a2;letter-spacing:.14em;text-transform:uppercase;font-size:10px}\n.side .mark{color:#fffdf8}.grp{color:#b8b1a2}\n.nav{color:#e6e2d9}.nav:hover{background:#fffdf810;color:#fffdf8}\n.logo h2,.lcard .logo b{letter-spacing:-.01em}\n.hero{background:linear-gradient(120deg,#fffdf8,#f5f0e6);border:1px solid #f5f0e6;border-top:3px solid var(--bronze);box-shadow:0 14px 34px #26231f12}\n.card{border-color:#f5f0e6;box-shadow:0 1px 2px #26231f08,0 12px 30px #26231f0a}\n.top{background:#fffdf8e8;border-bottom-color:#f5f0e699}\n.bnav{background:#26231ff5;border-color:#26231f}.bnav button{color:#e6e2d9}.bnav button.on{background:#f5f0e6;color:#26231f;box-shadow:none}\n.role{border-color:#f5f0e6;background:#fffdf8}.role:after{color:var(--bronze)}\n.pill{background:#f5f0e6;color:#8a6d3f}\n.statusSel{width:auto;min-width:118px;padding:8px 10px;border-radius:10px;font-weight:700;font-size:13px}\n.pkgList{margin:9px 0 0;padding-left:17px;color:#454139;font-size:13px;line-height:1.65}\n.payMsg{white-space:pre-wrap;background:#fffdf8;border:1px solid #f5f0e6;border-radius:14px;padding:14px;line-height:1.6;font-size:14px}\n.tplBox{min-height:132px;line-height:1.55}\n.logItem{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #f5f0e6}.logItem i{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#fffdf8;display:grid;place-items:center;font-style:normal}\n.switchRow{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}\n.switchRow input[type=checkbox]{width:24px;height:24px;accent-color:#8a6d3f}\n.miniBar{height:9px;background:#f5f0e6;border-radius:99px;overflow:hidden}.miniBar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d3f,#8a6d3f);border-radius:99px}\n@media(max-width:640px){.statusSel{min-width:104px}.payMsg{font-size:13.5px}}\n";document.head.append(_v8css);
+const _v8css=document.createElement('style');_v8css.id='premium-v8-css';_v8css.textContent="\n/* Minimal logo + premium mature theme + revenue/payments */\n:root{--ink:#113334;--bronze:#8f773a;--ivory:#fdfcfa;--line:#f5f1e6}\nbody{background:linear-gradient(180deg,#fdfcfa,#fdfcfa);color:#113334}\n.login{background:radial-gradient(700px 420px at 18% 0%,#f5f1e6,transparent),#fdfcfa}\n.lcard{background:#fdfcfa;border:1px solid #f5f1e6;box-shadow:0 24px 60px #1133341a;border-radius:22px}\n.mark{background:transparent!important;box-shadow:none!important;border:0!important;color:#113334;padding:2px}\n.mark svg{width:100%;height:100%;display:block}\n.side{background:#113334;color:#f5f1e6;border-right:0}\n.side h2{color:#fdfcfa;letter-spacing:.01em}.side small{color:#b8b2a2;letter-spacing:.14em;text-transform:uppercase;font-size:10px}\n.side .mark{color:#fdfcfa}.grp{color:#b8b2a2}\n.nav{color:#e9e3d6}.nav:hover{background:#fdfcfa10;color:#fdfcfa}\n.logo h2,.lcard .logo b{letter-spacing:-.01em}\n.hero{background:linear-gradient(120deg,#fdfcfa,#f5f1e6);border:1px solid #f5f1e6;border-top:3px solid var(--bronze);box-shadow:0 14px 34px #11333412}\n.card{border-color:#f5f1e6;box-shadow:0 1px 2px #11333408,0 12px 30px #1133340a}\n.top{background:#fdfcfae8;border-bottom-color:#f5f1e699}\n.bnav{background:#113334f5;border-color:#113334}.bnav button{color:#e9e3d6}.bnav button.on{background:#f5f1e6;color:#113334;box-shadow:none}\n.role{border-color:#f5f1e6;background:#fdfcfa}.role:after{color:var(--bronze)}\n.pill{background:#f5f1e6;color:#8f773a}\n.statusSel{width:auto;min-width:118px;padding:8px 10px;border-radius:10px;font-weight:700;font-size:13px}\n.pkgList{margin:9px 0 0;padding-left:17px;color:#1e5c60;font-size:13px;line-height:1.65}\n.payMsg{white-space:pre-wrap;background:#fdfcfa;border:1px solid #f5f1e6;border-radius:14px;padding:14px;line-height:1.6;font-size:14px}\n.tplBox{min-height:132px;line-height:1.55}\n.logItem{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #f5f1e6}.logItem i{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#fdfcfa;display:grid;place-items:center;font-style:normal}\n.switchRow{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}\n.switchRow input[type=checkbox]{width:24px;height:24px;accent-color:#8f773a}\n.miniBar{height:9px;background:#f5f1e6;border-radius:99px;overflow:hidden}.miniBar i{display:block;height:100%;background:linear-gradient(90deg,#8f773a,#8f773a);border-radius:99px}\n@media(max-width:640px){.statusSel{min-width:104px}.payMsg{font-size:13.5px}}\n";document.head.append(_v8css);
 
 /* ===== Revenue & Profit + Client Status/Packages + Pending Payments + WhatsApp payment reminders (demo) ===== */
-const LOGO_SVG='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2"/><path d="M24 44V20h11a8 8 0 0 1 0 16H24m11 0 9 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 18l7-5m0 0h-5m5 0v5" stroke="#8a6d3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOGO_SVG='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2"/><path d="M24 44V20h11a8 8 0 0 1 0 16H24m11 0 9 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 18l7-5m0 0h-5m5 0v5" stroke="#8f773a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function pkgFor(c){const t=c.retainer>=70000?['Premium Growth',['Meta + Google Ads management','12 creatives / month','Landing page + CRO','Weekly report + strategy call']]
 :c.retainer>=50000?['Growth',['Meta + Instagram Ads','12 posts / reels a month','WhatsApp enquiry setup','Monthly report']]
 :c.retainer>=35000?['Standard',['Google + WhatsApp campaigns','8 posts a month','Google Business Profile','Monthly report']]
@@ -23,10 +23,10 @@ if(!DB.v8){migrateV8();DB.v8=1;save()}else migrateV8();
 if(!MODS.some(m=>m[0]=='revenue')){
  const at=MODS.findIndex(m=>m[0]=='finance')+1;
  MODS.splice(at,0,
-  ['revenue','Revenue & Profit','Business','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.7-1-4.6-1.2-4.6.9 0 2.6 5.2 1.4 5.2 3.9 0 2.1-3.9 1.9-4.6.8"/></svg>','#8a6d3f','Revenue, profit, margin and client-wise earnings'],
-  ['payments','Pending Payments','Business','⏳','#8a6d3f','Pending dues + WhatsApp payment reminders (demo)']);
+  ['revenue','Revenue & Profit','Business','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.7-1-4.6-1.2-4.6.9 0 2.6 5.2 1.4 5.2 3.9 0 2.1-3.9 1.9-4.6.8"/></svg>','#8f773a','Revenue, profit, margin and client-wise earnings'],
+  ['payments','Pending Payments','Business','⏳','#8f773a','Pending dues + WhatsApp payment reminders (demo)']);
 }
-MC.revenue=['#8a6d3f','#f5f0e6','#6e5630'];MC.payments=['#8a6d3f','#f5f0e6','#6e5630'];
+MC.revenue=['#8f773a','#f5f1e6','#705d2e'];MC.payments=['#8f773a','#f5f1e6','#705d2e'];
 MODS.forEach(m=>{if(MC[m[0]])m[4]=MC[m[0]][0]});
 const pendingInv=()=>DB.invoices.filter(i=>i.status!='Paid');
 const pendingAmt=()=>pendingInv().reduce((s,i)=>s+i.amount,0);
@@ -39,14 +39,14 @@ const clientPending=name=>DB.invoices.filter(i=>i.client==name&&i.status!='Paid'
 function vRevenue(){const r=rev(),e=exp(),p=r-e,margin=r?Math.round(p/r*100):0;
  const months=[['Oct 2026',168000,142000],['Nov 2026',196000,158000],['Dec 2026',r,e]];
  const mx=Math.max(...months.map(m=>m[1]),1);
- return `<div class="grid keep2">${kpi('Revenue collected',fmt(r),DB.invoices.filter(i=>i.status=='Paid').length+' paid invoices','#8a6d3f')}
- ${kpi('Pending payments',fmt(pendingAmt()),pendingInv().length+' invoice(s) to collect','#8a6d3f')}
- ${kpi('Expenses',fmt(e),'Shown separately from profit','#8a6d3f')}
- ${kpi('Profit',fmt(p),margin+'% margin on collected revenue','#8a6d3f')}</div>
+ return `<div class="grid keep2">${kpi('Revenue collected',fmt(r),DB.invoices.filter(i=>i.status=='Paid').length+' paid invoices','#8f773a')}
+ ${kpi('Pending payments',fmt(pendingAmt()),pendingInv().length+' invoice(s) to collect','#8f773a')}
+ ${kpi('Expenses',fmt(e),'Shown separately from profit','#8f773a')}
+ ${kpi('Profit',fmt(p),margin+'% margin on collected revenue','#8f773a')}</div>
  <div class="grid2"><div class="card"><div class="sec"><h3>Monthly revenue vs expenses</h3><button class="btnS" onclick="exportRevenueCSV()">Export CSV</button></div>
  ${months.map(m=>`<div style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><b>${m[0]}</b><span class="tag ${m[1]-m[2]>=0?'g':'r'}">Profit ${fmt(m[1]-m[2])}</span></div>
  <p class="mut" style="margin:7px 0 3px">Revenue ${fmt(m[1])}</p><div class="miniBar"><i style="width:${m[1]/mx*100}%"></i></div>
- <p class="mut" style="margin:7px 0 3px">Expenses ${fmt(m[2])}</p><div class="bar"><i style="width:${m[2]/mx*100}%;background:#c8ad82"></i></div></div>`).join('')}
+ <p class="mut" style="margin:7px 0 3px">Expenses ${fmt(m[2])}</p><div class="bar"><i style="width:${m[2]/mx*100}%;background:#cbb57f"></i></div></div>`).join('')}
  <p class="mut">Oct/Nov are sample history; Dec updates live when invoices are marked paid or expenses change.</p></div>
  <div class="card"><div class="sec"><h3>Expense breakdown</h3><button class="btn" onclick="addForm('expense')">+ Expense</button></div>
  ${DB.expenses.map(x=>`<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>${esc(x.name)}</b><span>${fmt(x.amount)}</span></div>
@@ -101,10 +101,10 @@ function togglePayAuto(on){DB.paySettings.enabled=on;save();renderKeep();toast('
 
 function vPayments(){const list=[...pendingInv()].sort((a,b)=>a.due.localeCompare(b.due));
  const overdue=list.filter(i=>daysTo(i.due)<0),s=DB.paySettings;
- return `<div class="grid keep2">${kpi('Pending payments',fmt(pendingAmt()),list.length+' unpaid invoice(s)','#8a6d3f')}
- ${kpi('Overdue',fmt(overdue.reduce((a,i)=>a+i.amount,0)),overdue.length+' invoice(s) past due date','#8a6d3f')}
- ${kpi('Collected',fmt(rev()),'Paid invoices','#8a6d3f')}
- ${kpi('Reminders sent',DB.payLog.filter(l=>l.status=='Sent (demo)').length,'WhatsApp demo log below','#6e5630')}</div>
+ return `<div class="grid keep2">${kpi('Pending payments',fmt(pendingAmt()),list.length+' unpaid invoice(s)','#8f773a')}
+ ${kpi('Overdue',fmt(overdue.reduce((a,i)=>a+i.amount,0)),overdue.length+' invoice(s) past due date','#8f773a')}
+ ${kpi('Collected',fmt(rev()),'Paid invoices','#8f773a')}
+ ${kpi('Reminders sent',DB.payLog.filter(l=>l.status=='Sent (demo)').length,'WhatsApp demo log below','#705d2e')}</div>
  <div class="card"><div class="sec"><h3>Pending payments list</h3><button class="btn" onclick="addForm('invoice')">+ New invoice</button></div>
  ${list.length?table(['Client / Package','Invoice','Amount','Due date','Reminders','Actions'],list.map(i=>`<tr>
  <td><b>${esc(i.client)}</b><div class="mut">${esc(clientPkg(i.client))} package</div></td>
@@ -151,10 +151,10 @@ function savePackage(e,id){e.preventDefault();const d=Object.fromEntries(new For
  document.querySelector('.modal').remove();renderKeep();toast('Package saved for '+c.name)}
 function vClients2(){const sts=['All','Active','Onboarding','Paused','At risk'];
  const list=DB.clients.filter(c=>(clientFilter=='All'||c.status==clientFilter)&&match(c));
- return `<div class="grid keep2">${kpi('Active clients',DB.clients.filter(c=>c.status=='Active').length,'of '+DB.clients.length+' total clients','#8a6d3f')}
- ${kpi('Monthly retainers',fmt(DB.clients.filter(c=>c.status=='Active').reduce((s,c)=>s+c.retainer,0)),'Active packages / month','#8a6d3f')}
- ${kpi('Onboarding',DB.clients.filter(c=>c.status=='Onboarding').length,'New clients being set up','#8a6d3f')}
- ${kpi('Pending from clients',fmt(pendingAmt()),pendingInv().length+' unpaid invoice(s)','#8a6d3f')}</div>
+ return `<div class="grid keep2">${kpi('Active clients',DB.clients.filter(c=>c.status=='Active').length,'of '+DB.clients.length+' total clients','#8f773a')}
+ ${kpi('Monthly retainers',fmt(DB.clients.filter(c=>c.status=='Active').reduce((s,c)=>s+c.retainer,0)),'Active packages / month','#8f773a')}
+ ${kpi('Onboarding',DB.clients.filter(c=>c.status=='Onboarding').length,'New clients being set up','#8f773a')}
+ ${kpi('Pending from clients',fmt(pendingAmt()),pendingInv().length+' unpaid invoice(s)','#8f773a')}</div>
  <div class="card"><div class="sec"><h3>Client status & packages</h3><button class="btn" onclick="addForm('client')">+ Add client</button></div>
  ${tools('Search client, package, industry, city…')}
  <div class="chips" style="margin-bottom:13px">${sts.map(s=>`<button class="chip ${clientFilter==s?'on':''}" onclick="clientFilter='${s}';renderKeep()">${s} (${s=='All'?DB.clients.length:DB.clients.filter(c=>c.status==s).length})</button>`).join('')}</div>
@@ -176,7 +176,7 @@ VIEWS.clients=vClients2;
 /* Dashboard pending strip + markPaid sync */
 const _dashV8=VIEWS.dashboard;
 VIEWS.dashboard=function(){const list=pendingInv();
- const strip=list.length?`<div class="card" style="border-left:5px solid #8a6d3f"><div class="sec" style="margin:0">
+ const strip=list.length?`<div class="card" style="border-left:5px solid #8f773a"><div class="sec" style="margin:0">
  <div><h3>⏳ Pending payments · ${fmt(pendingAmt())}</h3><p class="mut">${list.length} unpaid invoice(s) · ${list.filter(i=>daysTo(i.due)<0).length} overdue · WhatsApp reminder automation ${DB.paySettings.enabled?'ON (demo)':'OFF'}</p></div>
  <div class="row"><button class="btnS grn" onclick="go('payments')">View + remind</button><button class="btnS" onclick="go('revenue')">Revenue & profit</button></div></div></div>`:'';
  return strip+_dashV8()};
